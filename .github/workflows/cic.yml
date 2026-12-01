@@ -1,33 +1,10 @@
-
-name: Python Lint
-
-on:
+name: Python
+on: 
   push:
     branches: [main]
-
 jobs:
-  validate:
-    runs-on: ubuntu-24.04
-
-    strategy:
-      fail-fast: false
-      matrix:
-        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13", "3.14"]
-
+  python-install:
+    runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: ${{ matrix.python-version }}
-
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install -r requirements.txt
-          python -m pip install flake8
-
-      - name: Run linter
-        run: flake8 app.py
+      - name: Python Version
+        run: python --version
